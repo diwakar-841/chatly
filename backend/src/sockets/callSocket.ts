@@ -60,9 +60,10 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   
   socket.on(
     "call:initiate",
-    async ({ to, chatId, callType, offer }: CallPayload) => {
+    async (payload?: CallPayload) => {
       try {
-        if (!to || !offer) {
+        const { to, chatId, callType, offer } = payload ?? ({} as CallPayload);
+        if (!to || typeof to !== "string" || !offer) {
           return;
         }
         const allowed = await validatePeer(myId, to);
@@ -101,8 +102,9 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   
   socket.on(
     "call:accept",
-    async ({ to, answer }: { to: string; answer: RTCSessionDescriptionInitLike }) => {
-      if (!to || !answer) {
+    async (payload?: { to?: string; answer?: RTCSessionDescriptionInitLike }) => {
+      const { to, answer } = payload ?? {};
+      if (!to || typeof to !== "string" || !answer) {
         return;
       }
       if (!(await validatePeer(myId, to))) {
@@ -113,8 +115,9 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   );
 
   
-  socket.on("call:reject", async ({ to }: { to: string }) => {
-    if (!to) {
+  socket.on("call:reject", async (payload?: { to?: string }) => {
+    const to = payload?.to;
+    if (!to || typeof to !== "string") {
       return;
     }
     if (!(await validatePeer(myId, to))) {
@@ -124,8 +127,9 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   });
 
   
-  socket.on("call:end", async ({ to }: { to: string }) => {
-    if (!to) {
+  socket.on("call:end", async (payload?: { to?: string }) => {
+    const to = payload?.to;
+    if (!to || typeof to !== "string") {
       return;
     }
     if (!(await validatePeer(myId, to))) {
@@ -137,8 +141,9 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   
   socket.on(
     "call:ice-candidate",
-    async ({ to, candidate }: { to: string; candidate: unknown }) => {
-      if (!to || !candidate) {
+    async (payload?: { to?: string; candidate?: unknown }) => {
+      const { to, candidate } = payload ?? {};
+      if (!to || typeof to !== "string" || !candidate) {
         return;
       }
       if (!(await validatePeer(myId, to))) {

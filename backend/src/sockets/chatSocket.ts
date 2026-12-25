@@ -38,8 +38,12 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   });
 
   
-  socket.on("message:delivered", async ({ chatId }: { chatId: string }) => {
+  socket.on("message:delivered", async (payload?: { chatId?: string }) => {
     try {
+      const chatId = payload?.chatId;
+      if (!chatId || typeof chatId !== "string") {
+        return;
+      }
       await markDelivered(chatId, socket.user._id);
     } catch (err) {
       logger.error(
@@ -53,8 +57,13 @@ export default (io: Server, socket: AuthenticatedSocket): void => {
   
   socket.on(
     "chat:typing",
-    async ({ chatId, isTyping }: { chatId: string; isTyping: boolean }) => {
+    async (payload?: { chatId?: string; isTyping?: boolean }) => {
       try {
+        const chatId = payload?.chatId;
+        const isTyping = payload?.isTyping;
+        if (!chatId || typeof chatId !== "string") {
+          return;
+        }
         const chat = await Chat.findOne({
           _id: chatId,
           members: socket.user._id,

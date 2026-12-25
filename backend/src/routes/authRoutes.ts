@@ -22,6 +22,7 @@ import {
   loginValidation,
   verifyEmailValidation,
   resetPasswordValidation,
+  forgotPasswordValidation,
 } from "../utils/validators.js";
 import validate from "../middleware/validateMiddleware.js";
 
@@ -32,7 +33,13 @@ router.post("/login", authLimiter, loginValidation, validate, login);
 router.post("/refresh-token", authLimiter, refreshToken);
 router.post("/logout", protect, logout);
 router.post("/logout-all", protect, logoutAll);
-router.post("/forgot-password", authLimiter, forgotPassword);
+router.post(
+  "/forgot-password",
+  authLimiter,
+  forgotPasswordValidation,
+  validate,
+  forgotPassword,
+);
 router.post(
   "/reset-password",
   authLimiter,

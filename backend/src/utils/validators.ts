@@ -26,6 +26,10 @@ export const loginValidation: ValidationChain[] = [
   body("password").notEmpty().withMessage("Password is required"),
 ];
 
+export const forgotPasswordValidation: ValidationChain[] = [
+  body("email").isEmail().withMessage("Invalid email address").normalizeEmail(),
+];
+
 export const verifyEmailValidation: ValidationChain[] = [
   body("email").isEmail().withMessage("Invalid email address").normalizeEmail(),
   body("otp")

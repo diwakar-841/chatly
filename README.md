@@ -42,7 +42,7 @@ A real-time messaging app with one-to-one and group chats, end-to-end encrypted 
 ## Project Structure
 
 ```
-PROJECT-1/
+Chatly/
 ├── backend/
 │   └── src/
 │       ├── config/         # DB, mail, socket, Cloudinary, Swagger config
@@ -82,7 +82,7 @@ PROJECT-1/
 
 ```bash
 git clone https://github.com/diwakar-841/Chatly
-cd PROJECT-1
+cd Chatly
 ```
 
 ### 2. Backend setup
