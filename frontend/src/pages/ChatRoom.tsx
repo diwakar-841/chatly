@@ -167,7 +167,10 @@ export default function ChatRoomPage() {
   const title = chat?.isGroup ? chat.name : other?.fullName || other?.username || "";
   const online =
     other && !isBlocked && (isFriend || other.isPrivate === false) && onlineUsers.has(other._id);
-  const isAdmin = chat?.admins?.includes(me?._id || "") || chat?.creator === me?._id;
+  const adminIds = (chat?.admins || []).map(a => {
+    return typeof a === "string" ? a : (a as unknown as { _id: string })._id;
+  });
+  const isAdmin = adminIds.includes(me?._id || "") || chat?.creator === me?._id;
 
   
   const rederivingRef = useRef(false);
